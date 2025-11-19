@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Nursing Exam Practice ✨</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Nursing Exam Practice ✨</h1>
+        <p class="subtitle">Your path to success starts here! 💕</p>
+
+        <!-- Landing Page -->
+        <div class="page active" id="landing">
+            <div class="category-card" onclick="selectCategory('oncology')">
+                <div class="category-icon">🎗️</div>
+                <div class="category-title">Oncology Nursing</div>
+                <div class="category-description">100 Questions about Cancer Care</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('imci')">
+                <div class="category-icon">👶</div>
+                <div class="category-title">IMCI (Childhood Illness)</div>
+                <div class="category-description">100 Questions about Pediatric Care</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('chn')">
+                <div class="category-icon">🏥</div>
+                <div class="category-title">Community Health Nursing</div>
+                <div class="category-description">100 Questions about Public Health</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('final')">
+                <div class="category-icon">⭐</div>
+                <div class="category-title">Final Exam</div>
+                <div class="category-description">All 300 Questions Combined!</div>
+            </div>
+        </div>
+
+        <!-- Timer Setup -->
+        <div class="page" id="timer">
+            <h2 style="text-align: center; color: #ff1493; margin-bottom: 30px;">⏰ Set Your Timer ⏰</h2>
+            <div class="timer-input">
+                <label>How many minutes?</label>
+                <input type="number" id="timerInput" value="60" min="1" max="300">
+            </div>
+            <div class="button-container">
+                <button class="btn" onclick="startQuizWithTimer()">Start with Timer 🎀</button>
+                <button class="btn btn-secondary" onclick="startQuizNoTimer()">Start without Timer 💝</button>
+                <button class="btn btn-secondary" onclick="backToLanding()">Back 🌸</button>
+            </div>
+        </div>
+
+        <!-- Timer Display -->
+        <div class="timer-display hidden" id="timerDisplay"></div>
+
+        <!-- Quiz Page -->
+        <div class="page" id="quiz">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">Question 1</div>
+            </div>
+            <div class="question-card">
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <div id="choicesContainer"></div>
+            </div>
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn">← Previous</button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn">Next →</button>
+                <button class="btn hidden" onclick="submitQuiz()" id="submitBtn">Submit Exam ✨</button>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div class="page" id="results">
+            <div class="results-card">
+                <h2 style="color: #ff1493; margin-bottom: 20px;">🎉 Exam Complete! 🎉</h2>
+                <div class="score-display sparkle" id="scoreDisplay"></div>
+                <div class="score-message" id="scoreMessage"></div>
+                <div class="button-container">
+                    <button class="btn" onclick="retakeExam()">Try Again 💕</button>
+                    <button class="btn btn-secondary" onclick="backToLanding()">Choose Another Category 🌸</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
